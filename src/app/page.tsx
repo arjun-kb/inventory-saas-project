@@ -2,7 +2,7 @@
 
 export default function Home() {
   return (
-     <div>
+     <div className="flex item center justify-center container">
        INVENTORY APP
      </div>
   );
