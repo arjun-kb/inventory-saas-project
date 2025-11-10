@@ -5,13 +5,18 @@ import { useDispatch, useSelector } from "react-redux";
 import { RootState } from "@/app/store/store";
 import { ArrowRight } from "lucide-react";
 import { toggleSidebar } from "@/app/store/toggle-sidebar/toggle-sidebar";
+import { useCallback } from "react";
 
 function SideNavBar() {
-
-    const dispatch = useDispatch()
+  const dispatch = useDispatch();
   const isOpen = useSelector(
     (state: RootState) => state.toggleSidebar.isSideBarCollapsed
   );
+
+  const handleToggleSidebar = useCallback(() => {
+    dispatch(toggleSidebar());
+  }, [dispatch]);
+
   return (
     <div
       className={`bg-white/80 dark:bg-gray-800 h-screen ${
@@ -30,6 +35,8 @@ function SideNavBar() {
             width={40}
             height={40}
             alt={"inventory logo"}
+            priority
+            className="w-auto object-cover"
           />
 
           <div
@@ -44,10 +51,15 @@ function SideNavBar() {
         <NavLinks />
       </div>
       {isOpen ? (
-        <div className="text-xs text-nowrap">&copy; {`2025 Inventory App Company `}</div>
+        <div className="text-xs text-nowrap">
+          &copy; {`${new Date().getFullYear()} Inventory App Company `}
+        </div>
       ) : (
-        <div onClick={() =>dispatch(toggleSidebar())} className="cursor-pointer bg-gray-50 dark:bg-gray-500 rounded-full p-2">
-            <ArrowRight />
+        <div
+          onClick={handleToggleSidebar}
+          className="cursor-pointer bg-gray-50 dark:bg-gray-500 rounded-full p-2"
+        >
+          <ArrowRight />
         </div>
       )}
     </div>

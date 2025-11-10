@@ -8,6 +8,8 @@ function SearchInput() {
       <input
         value={searchValue}
         onChange={(e) => setSearchInput(e.target.value)}
+        placeholder="Search Products..."
+        className="px-2 focus:outline-none"
       />
     </div>
   );

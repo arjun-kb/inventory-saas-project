@@ -16,6 +16,7 @@ interface INavBarTypes {
   icon: LucideIcon;
 }
 function NavLinks() {
+  
   const navItems: INavBarTypes[] = [
     {
       title: "Dashboard",

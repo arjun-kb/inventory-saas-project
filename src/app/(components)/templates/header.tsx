@@ -6,21 +6,29 @@ import { useDispatch, useSelector } from "react-redux";
 import { RootState } from "@/app/store/store";
 import { toggleTheme } from "@/app/store/themeSlices/theme-slice";
 import { toggleSidebar } from "@/app/store/toggle-sidebar/toggle-sidebar";
+import { useCallback } from "react";
 
-function Header() {
+const Header = () => {
   const dispatch = useDispatch();
 
-  const mode = useSelector((state: RootState) => state.theme.mode);
+const mode = useSelector((state: RootState) => state.theme.mode);
+const isOpened = useSelector((state: RootState) => state.toggleSidebar.isSideBarCollapsed);
 
-  const isOpened = useSelector((state: RootState) => state.toggleSidebar.isSideBarCollapsed);
-  
+  const handleToggleSidebar = useCallback(() => {
+    dispatch(toggleSidebar());
+  }, [dispatch]);
+
+  const handleToggleTheme = useCallback(() => {
+    dispatch(toggleTheme());
+  }, [dispatch]);
 
   return (
     <div className="dark:bg-gray-800 w-full  flex items-center justify-between shadow-xl p-4">
       <div className="flex items-center justify-center space-x-5">
-        <div 
-        onClick={() => dispatch(toggleSidebar())}
-        className=" rounded-full cursor-pointer">
+        <div
+          onClick={handleToggleSidebar}
+          className=" rounded-full cursor-pointer"
+        >
           {!isOpened ? (
             <PanelLeftOpen className="w-5 h-5" />
           ) : (
@@ -30,7 +38,7 @@ function Header() {
         <SearchInput />
       </div>
       <div className="flex items-center justify-center space-x-5 cursor-pointer">
-        <div onClick={() => dispatch(toggleTheme())}>
+        <div onClick={handleToggleTheme}>
           {mode === "light" ? (
             <MoonIcon className={`text-gray-800`} />
           ) : (
@@ -41,8 +49,10 @@ function Header() {
           <Image
             src={"/assets/profile.png"}
             alt="profile image"
-            width={30}
-            height={30}
+            width={20}
+            height={20}
+            priority
+            className="object-cover"
           />
         </div>
         <div className="cursor-pointer">
@@ -51,6 +61,6 @@ function Header() {
       </div>
     </div>
   );
-}
+};
 
 export default Header;
